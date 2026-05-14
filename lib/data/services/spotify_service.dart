@@ -50,6 +50,11 @@ class SpotifyService {
       final result = await FlutterWebAuth2.authenticate(
         url: uri.toString(),
         callbackUrlScheme: 'worldradio',
+        options: const FlutterWebAuth2Options(
+          // Closes the browser tab immediately after redirect instead of
+          // briefly reloading the page — fixes the visual glitch on Android.
+          preferEphemeral: true,
+        ),
       );
 
       final code = Uri.parse(result).queryParameters['code'];

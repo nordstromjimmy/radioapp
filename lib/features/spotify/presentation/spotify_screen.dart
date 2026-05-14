@@ -1,5 +1,7 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import 'providers/spotify_provider.dart';
 import '../../../data/services/spotify_service.dart';
@@ -141,7 +143,9 @@ class _ConnectState extends ConsumerWidget {
               label: Text(isLoading ? 'Connecting…' : 'Connect with Spotify'),
               onPressed: isLoading
                   ? null
-                  : () => ref.read(spotifyAuthProvider.notifier).login(),
+                  : () => ref
+                        .read(spotifyAuthProvider.notifier)
+                        .login(onSuccess: () => context.go('/spotify')),
             ),
           ),
           if (error != null) ...[
@@ -173,13 +177,6 @@ class _ConnectState extends ConsumerWidget {
             ),
           ],
           const SizedBox(height: 24),
-          Text(
-            'Make sure you have registered your app at\ndeveloper.spotify.com and set your Client ID in app_constants.dart',
-            style: theme.textTheme.bodySmall?.copyWith(
-              color: theme.colorScheme.onSurfaceVariant,
-            ),
-            textAlign: TextAlign.center,
-          ),
         ],
       ),
     );

@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../data/services/spotify_service.dart';
@@ -82,13 +83,15 @@ class SpotifyAuthNotifier extends StateNotifier<SpotifyAuthState> {
   }
 
   /// Opens the Spotify login flow and updates state on success.
-  Future<void> login() async {
+  /// [onSuccess] is called after the profile loads — use it to navigate.
+  Future<void> login({VoidCallback? onSuccess}) async {
     state = state.copyWith(isLoading: true, error: null);
     try {
       await _service.authenticate();
       await Future<void>.delayed(Duration.zero);
       if (!mounted) return;
       await _loadProfile();
+      if (mounted) onSuccess?.call();
     } catch (e) {
       await Future<void>.delayed(Duration.zero);
       if (!mounted) return;
