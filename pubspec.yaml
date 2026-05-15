@@ -84,6 +84,7 @@ dev_dependencies:
   # package. See that file for information about deactivating specific lint
   # rules and activating additional ones.
   flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.3
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
@@ -98,6 +99,17 @@ flutter:
   # To add assets to your application, add an assets section, like this:
   assets:
     - .env
+    - assets/icons/
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  # Path to your icon image — must be at least 1024x1024px, square, PNG.
+  image_path: "assets/icons/app_icon.png"
+  # Android adaptive icon (Material Design — required for modern Android).
+  adaptive_icon_background: "#534AB7" # purple — matches the app theme
+  # Remove the default white background on iOS.
+  remove_alpha_ios: true
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

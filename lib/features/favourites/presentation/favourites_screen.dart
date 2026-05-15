@@ -204,8 +204,8 @@ class _SavedTrackCard extends ConsumerWidget {
                     Text(
                       'Heard on ${track.stationName}',
                       style: theme.textTheme.labelSmall?.copyWith(
-                        color: theme.colorScheme.onSurfaceVariant.withOpacity(
-                          0.7,
+                        color: theme.colorScheme.onSurfaceVariant.withValues(
+                          alpha: 0.7,
                         ),
                       ),
                       maxLines: 1,
@@ -242,11 +242,12 @@ class _SavedTrackCard extends ConsumerWidget {
     );
   }
 
-  void _searchYouTube(SavedTrack track) {
+  // TODO
+  /* void _searchYouTube(SavedTrack track) {
     // Opens YouTube search — requires url_launcher or just uses
     // the system browser. For now handled via a SnackBar prompt.
     // Full deep link added once url_launcher is in pubspec.
-  }
+  } */
 }
 
 // ── Dismissible station card ──────────────────────────────────────────────────
@@ -332,7 +333,7 @@ class _EmptyState extends ConsumerWidget {
             Icon(
               Icons.favorite_outline,
               size: 56,
-              color: theme.colorScheme.onSurfaceVariant.withOpacity(0.4),
+              color: theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.4),
             ),
             const SizedBox(height: 16),
             Text('Nothing saved yet', style: theme.textTheme.titleMedium),

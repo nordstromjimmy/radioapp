@@ -33,7 +33,7 @@ class MarqueeText extends StatefulWidget {
 class _MarqueeTextState extends State<MarqueeText>
     with SingleTickerProviderStateMixin {
   late final ScrollController _scroll;
-  bool _shouldScroll = false;
+  bool shouldScroll = false;
 
   @override
   void initState() {
@@ -49,7 +49,7 @@ class _MarqueeTextState extends State<MarqueeText>
     if (old.text != widget.text) {
       // Text changed (new song) — restart from the beginning.
       _scroll.jumpTo(0);
-      _shouldScroll = false;
+      shouldScroll = false;
       WidgetsBinding.instance.addPostFrameCallback((_) => _checkAndScroll());
     }
   }
@@ -66,7 +66,7 @@ class _MarqueeTextState extends State<MarqueeText>
     final maxScroll = _scroll.position.maxScrollExtent;
     if (maxScroll <= 0) return; // Text fits — nothing to scroll.
 
-    setState(() => _shouldScroll = true);
+    setState(() => shouldScroll = true);
 
     // Loop forever while the widget is alive.
     while (mounted) {
